@@ -133,5 +133,5 @@ Notes on the default priors:
 - The default prior on $\kappa$ favors small values. Its mean is about 0.37.
   The scale of $\kappa$ depends on the units of the SSB density, so check this
   prior against your data.
-- With `family = "loglogistic"`, the prior on $\phi$ is truncated to
-  $\phi > 1$.
+- The prior on $\phi$ is the same for all families. With
+  `family = "loglogistic"`, the mean density is finite only when $\phi > 1$.
