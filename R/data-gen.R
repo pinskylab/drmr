@@ -786,7 +786,7 @@ sim_drm <- function(.data,
 ##' @param pars a named \code{list} of parameters, as in the \code{pars}
 ##'   element of [model_sim()].
 ##' @return a named \code{numeric} vector.
-##' @author Anonymous
+##' @author lcgodoy
 stan_par_names <- function(pars) {
   ## array[1] real in drm.stan
   arr <- c("phi", "xi", "zeta", "alpha", "sigma_t", "sigma_i", "sigma_s")
@@ -880,7 +880,7 @@ stan_par_names <- function(pars) {
 ##' mean(pp$data$dens == 0)
 ##' ## recruitment as a function of bottom temperature, under the priors
 ##' plot(effects_drm(pp, process = "rec", variable = "c_stemp"))
-##' @author Anonymous
+##' @author lcgodoy
 prior_pred_drm <- function(.data,
                            time_col,
                            site_col,
@@ -959,7 +959,7 @@ prior_pred_drm <- function(.data,
 ##' @return \code{x}, invisibly.
 ##' @seealso [prior_pred_drm()]
 ##' @export
-##' @author Anonymous
+##' @author lcgodoy
 print.prior_pred_drm <- function(x, ...) {
   dat <- x$model_data
   cat("Prior predictive draws from a DRM\n")

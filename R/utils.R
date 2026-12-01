@@ -119,7 +119,7 @@ fix_beta_prior <- function(x, k, default, name) {
 ##' @param scale_names a \code{character} vector with the names of the
 ##'   scales to check.
 ##' @return \code{priors}, unchanged and invisibly.
-##' @author Anonymous
+##' @author lcgodoy
 check_prior_scale <- function(priors, scale_names) {
   for (name in scale_names) {
     x <- priors[[name]]

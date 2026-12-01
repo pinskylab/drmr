@@ -33,5 +33,5 @@ this is the half-Cauchy distribution.
 \code{\link[stats:rcauchy]{stats::rcauchy()}}, \code{\link[stats:qcauchy]{stats::qcauchy()}}
 }
 \author{
-Anonymous
+lcgodoy
 }

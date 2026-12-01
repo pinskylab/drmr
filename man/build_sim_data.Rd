@@ -45,8 +45,8 @@ component. If \code{NULL} (the default), no survival component is included.}
 \item{...}{passed on to \code{\link[=make_data]{make_data()}}. For example: \code{n_ages},
 \code{f_mort} (one row per age and one column per time point),
 \code{m}, \code{init_data}, \code{age_selectivity},
-\code{ages_movement}, \code{adj_mat}, \code{areas}, and
-\code{.toggles}.}
+\code{ages_movement}, \code{adj_mat}, \code{areas}, \code{amat},
+\code{weight}, and \code{.toggles}.}
 }
 \value{
 a \code{list} created by \code{\link[=make_data]{make_data()}}.
@@ -61,5 +61,5 @@ holds no data on densities.
 \code{\link[=sim_drm]{sim_drm()}}
 }
 \author{
-Anonymous
+lcgodoy
 }

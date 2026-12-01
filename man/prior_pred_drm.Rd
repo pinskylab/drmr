@@ -124,5 +124,5 @@ plot(effects_drm(pp, process = "rec", variable = "c_stemp"))
 \code{\link[=sim_drm]{sim_drm()}}, \code{\link[=fit_drm]{fit_drm()}}, \code{\link[=effects_drm]{effects_drm()}}
 }
 \author{
-Anonymous
+lcgodoy
 }

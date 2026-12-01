@@ -21,5 +21,5 @@ single finite number greater than 0. Stan accepts a scale of 0 in the
 data block, so this check is stricter than Stan's.
 }
 \author{
-Anonymous
+lcgodoy
 }

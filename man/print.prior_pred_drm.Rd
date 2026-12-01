@@ -23,5 +23,5 @@ elements of the object.
 \code{\link[=prior_pred_drm]{prior_pred_drm()}}
 }
 \author{
-Anonymous
+lcgodoy
 }

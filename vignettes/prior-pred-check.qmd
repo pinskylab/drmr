@@ -1,6 +1,6 @@
 ---
 title: "Prior predictive checks"
-author: Anonymous
+author: Lucas da Cunha Godoy
 execute:
   eval: true
 vignette: >

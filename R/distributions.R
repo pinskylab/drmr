@@ -66,7 +66,7 @@ rtn <- function(n, mean = 0, sd = 1, range = c(0, Inf)) {
 ##' @return A \code{numeric vector} of length \code{n} containing random numbers
 ##'   drawn from the specified truncated Cauchy distribution.
 ##' @seealso [stats::rcauchy()], [stats::qcauchy()]
-##' @author Anonymous
+##' @author lcgodoy
 rtcauchy <- function(n, location = 0, scale = 1, range = c(0, Inf)) {
   lo <- min(range)
   hi <- max(range)

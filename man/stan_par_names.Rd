@@ -22,5 +22,5 @@ because \code{drm.stan} declares it as an array of size 1. Also,
 on, because \code{drm.stan} declares it as an array of one vector.
 }
 \author{
-Anonymous
+lcgodoy
 }
