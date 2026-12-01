@@ -41,6 +41,24 @@ ptcauchy <- function(q, location, scale) {
   (stats::pcauchy(q, location, scale) - p0) / (1 - p0)
 }
 
+## CDF of a normal distribution truncated to positive values.
+ptnorm <- function(q, mean, sd) {
+  p0 <- stats::pnorm(0, mean, sd)
+  (stats::pnorm(q, mean, sd) - p0) / (1 - p0)
+}
+
+## p-value of a Kolmogorov-Smirnov test, without the warning about ties.
+ks_p <- function(v, ...) suppressWarnings(stats::ks.test(v, ...)$p.value)
+
+## pp_args() with density-dependent recruitment, maturity, and weight.
+dd_args <- function(n_draws = 5, rec_dd = "ricker") {
+  args <- pp_args(n_draws)
+  args$.toggles$rec_dd <- rec_dd
+  args$amat <- c(0, 0.5, 1)
+  args$weight <- c(0.5, 1, 2)
+  args
+}
+
 ## The names of the parameters of the random effects in the draws.
 re_vars <- list(
   ar_re = c("alpha[1]", "sigma_t[1]", sprintf("z_t[%d]", 1:10)),
@@ -209,7 +227,6 @@ test_that("the prior draws follow the priors in drm.stan", {
   set.seed(2026)
   pp <- suppressWarnings(do.call(prior_pred_drm, all_on_args(1000)))
   x <- function(v) posterior::extract_variable(pp$pars, v)
-  ks_p <- function(v, ...) suppressWarnings(stats::ks.test(v, ...)$p.value)
   p_values <- c(
     "beta_r[1]" = ks_p(x("beta_r[1]"), "pnorm", 1, 0.5),
     "beta_r[2]" = ks_p(x("beta_r[2]"), "pnorm", -1, 2),
@@ -236,6 +253,60 @@ test_that("the prior draws follow the priors in drm.stan", {
   z_s <- as.matrix(as.data.frame(pp$pars)[sprintf("z_s[%d]", 1:5)])
   expect_true(all(abs(rowSums(z_i)) <= 1e-8 * rowSums(abs(z_i))))
   expect_true(all(abs(rowSums(z_s)) <= 1e-8 * rowSums(abs(z_s))))
+})
+
+test_that("stan_par_names() names the density-dependence parameters", {
+  pars <- list(kappa = 0.2, log_init = c(0.1, 0.3), init_scale = 2)
+  expect_equal(stan_par_names(pars),
+               c("kappa[1]" = 0.2, "log_init[1]" = 0.1, "log_init[2]" = 0.3,
+                 "log_init_scale[1]" = log(2)))
+})
+
+test_that("prior_pred_drm() works with density-dependent recruitment", {
+  for (dd in c("ricker", "bh")) {
+    set.seed(2026)
+    pp <- do.call(prior_pred_drm, dd_args(rec_dd = dd))
+    expect_equal(pp$model_data$rec_dd, c(ricker = 0, bh = 1)[[dd]],
+                 label = dd)
+    vars <- posterior::variables(pp$pars)
+    expect_true("kappa[1]" %in% vars, label = dd)
+    expect_false("log_init_scale[1]" %in% vars, label = dd)
+    kappa <- posterior::extract_variable(pp$pars, "kappa[1]")
+    expect_true(all(kappa > 0), label = dd)
+    expect_false(any(pp$nonfinite), label = dd)
+  }
+})
+
+test_that("prior_pred_drm() works with minit = 2 and the regional SSB", {
+  set.seed(2026)
+  args <- dd_args(rec_dd = "bh")
+  args$.toggles$minit <- 2
+  args$.toggles$acc_dd <- 1
+  args$areas <- c(1, 2, 1, 0.5, 1)
+  pp <- do.call(prior_pred_drm, args)
+  expect_true(all(c("kappa[1]", "log_init_scale[1]") %in%
+                    posterior::variables(pp$pars)))
+  expect_false(any(pp$nonfinite))
+  expect_output(print(pp),
+                paste("Parameters: beta_r, beta_t, beta_s, phi, kappa,",
+                      "log_init_scale"),
+                fixed = TRUE)
+})
+
+test_that("the density-dependence draws follow the priors in drm.stan", {
+  ## The priors differ from the defaults. About 37% of the N(0.1, 0.3)
+  ## prior on kappa is below 0, so the test also checks the truncation.
+  set.seed(2026)
+  args <- dd_args(n_draws = 1000)
+  args$.toggles$minit <- 2
+  args$.priors <- list(pr_kappa_mu = 0.1, pr_kappa_sd = 0.3,
+                       pr_linit_scale_mu = 0.3, pr_linit_scale_sd = 0.4)
+  pp <- suppressWarnings(do.call(prior_pred_drm, args))
+  x <- function(v) posterior::extract_variable(pp$pars, v)
+  expect_gt(ks_p(x("kappa[1]"), ptnorm, 0.1, 0.3), 1e-3,
+            label = "kappa[1]")
+  expect_gt(ks_p(x("log_init_scale[1]"), "pnorm", 0.3, 0.4), 1e-3,
+            label = "log_init_scale[1]")
 })
 
 test_that("prior_pred_drm() stops when n_draws is not valid", {

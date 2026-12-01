@@ -48,8 +48,8 @@ component. If \code{NULL} (the default), no survival component is included.}
 \item{...}{passed on to \code{\link[=make_data]{make_data()}}. For example: \code{n_ages},
 \code{f_mort} (one row per age and one column per time point),
 \code{m}, \code{init_data}, \code{age_selectivity},
-\code{ages_movement}, \code{adj_mat}, \code{areas}, \code{.toggles},
-and \code{.priors}.}
+\code{ages_movement}, \code{adj_mat}, \code{areas}, \code{amat},
+\code{weight}, \code{.toggles}, and \code{.priors}.}
 }
 \value{
 An object of class \code{prior_pred_drm}: a \code{list} with
@@ -61,9 +61,13 @@ the \code{yrep} argument of the \code{ppc_*} functions in the
 \pkg{bayesplot} package.
 \item \code{pars}: a \code{draws_df} object (see
 \code{\link[posterior:as_draws_df]{posterior::as_draws_df()}}) with one row per draw. It holds the
-parameters on their natural scale and the random effects. The names
-are the ones in the draws of a \code{\link[=fit_drm]{fit_drm()}} output, for example
-\code{"phi[1]"} and \code{"beta_s[1,1]"}.
+parameters and the random effects. The names are the ones in the
+draws of a \code{\link[=fit_drm]{fit_drm()}} output, for example \code{"phi[1]"} and
+\code{"beta_s[1,1]"}. The parameters are on their natural scale,
+except the scale of the initial densities with \code{minit = 2}. It is
+on the log scale, as \code{"log_init_scale[1]"}. With
+density-dependent recruitment, \code{"kappa[1]"} holds the
+density-dependence parameter.
 \item \code{data}: \code{.data} sorted by site and time.
 \item \code{nonfinite}: a \code{logical} vector with one value per
 draw. A value is \code{TRUE} when the draw has an \code{Inf},

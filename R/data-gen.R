@@ -783,13 +783,21 @@ sim_drm <- function(.data,
 ##'   because \code{drm.stan} declares it as an array of size 1. Also,
 ##'   \code{beta_s} becomes \code{"beta_s[1,1]"}, \code{"beta_s[1,2]"}, and so
 ##'   on, because \code{drm.stan} declares it as an array of one vector.
+##'   The function changes \code{init_scale} to \code{"log_init_scale[1]"},
+##'   with the value \code{log(init_scale)}. In \code{drm.stan},
+##'   \code{log_init_scale} is a parameter, and \code{init_scale} is a local
+##'   variable that is not in the draws.
 ##' @param pars a named \code{list} of parameters, as in the \code{pars}
 ##'   element of [model_sim()].
 ##' @return a named \code{numeric} vector.
 ##' @author lcgodoy
 stan_par_names <- function(pars) {
+  is_scale <- names(pars) == "init_scale"
+  pars[is_scale] <- lapply(pars[is_scale], log)
+  names(pars)[is_scale] <- "log_init_scale"
   ## array[1] real in drm.stan
-  arr <- c("phi", "xi", "zeta", "alpha", "sigma_t", "sigma_i", "sigma_s")
+  arr <- c("phi", "xi", "kappa", "zeta", "log_init_scale", "alpha",
+           "sigma_t", "sigma_i", "sigma_s")
   ## array[1] vector in drm.stan
   arr_vec <- c("beta_s", "z_i")
   out <- lapply(names(pars), function(p) {
@@ -835,8 +843,8 @@ stan_par_names <- function(pars) {
 ##' @param ... passed on to [make_data()]. For example: \code{n_ages},
 ##'   \code{f_mort} (one row per age and one column per time point),
 ##'   \code{m}, \code{init_data}, \code{age_selectivity},
-##'   \code{ages_movement}, \code{adj_mat}, \code{areas}, \code{.toggles},
-##'   and \code{.priors}.
+##'   \code{ages_movement}, \code{adj_mat}, \code{areas}, \code{amat},
+##'   \code{weight}, \code{.toggles}, and \code{.priors}.
 ##' @return An object of class \code{prior_pred_drm}: a \code{list} with
 ##'   seven elements.
 ##'   \itemize{
@@ -846,9 +854,13 @@ stan_par_names <- function(pars) {
 ##'   \pkg{bayesplot} package.
 ##'   \item \code{pars}: a \code{draws_df} object (see
 ##'   [posterior::as_draws_df()]) with one row per draw. It holds the
-##'   parameters on their natural scale and the random effects. The names
-##'   are the ones in the draws of a [fit_drm()] output, for example
-##'   \code{"phi[1]"} and \code{"beta_s[1,1]"}.
+##'   parameters and the random effects. The names are the ones in the
+##'   draws of a [fit_drm()] output, for example \code{"phi[1]"} and
+##'   \code{"beta_s[1,1]"}. The parameters are on their natural scale,
+##'   except the scale of the initial densities with \code{minit = 2}. It is
+##'   on the log scale, as \code{"log_init_scale[1]"}. With
+##'   density-dependent recruitment, \code{"kappa[1]"} holds the
+##'   density-dependence parameter.
 ##'   \item \code{data}: \code{.data} sorted by site and time.
 ##'   \item \code{nonfinite}: a \code{logical} vector with one value per
 ##'   draw. A value is \code{TRUE} when the draw has an \code{Inf},

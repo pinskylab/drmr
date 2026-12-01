@@ -20,6 +20,10 @@ Turns a \code{list} of parameters into a named
 because \code{drm.stan} declares it as an array of size 1. Also,
 \code{beta_s} becomes \code{"beta_s[1,1]"}, \code{"beta_s[1,2]"}, and so
 on, because \code{drm.stan} declares it as an array of one vector.
+The function changes \code{init_scale} to \code{"log_init_scale[1]"},
+with the value \code{log(init_scale)}. In \code{drm.stan},
+\code{log_init_scale} is a parameter, and \code{init_scale} is a local
+variable that is not in the draws.
 }
 \author{
 lcgodoy

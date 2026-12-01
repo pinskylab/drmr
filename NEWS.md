@@ -118,7 +118,9 @@
   simulated densities as a matrix that you can use with the `ppc_*()`
   functions of `bayesplot`, and the parameter draws as a `draws_df` object.
   Use `effects_drm()` on its output to plot how recruitment, survival, or the
-  probability of absence changes with a covariate under the priors.
+  probability of absence changes with a covariate under the priors. It works
+  with density-dependent recruitment. Then the parameter draws include
+  `kappa`, and also `log_init_scale` when `minit = 2`.
 
 - New vignette "Prior predictive checks" shows how to use `prior_pred_drm()`
   and `effects_drm()` to check the priors before you fit a model.
