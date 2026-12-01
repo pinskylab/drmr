@@ -485,8 +485,12 @@ dd_curves.adrm <- function(object,
   
   if (length(group_vars) > 0) {
     # Create a single interaction string for coloring/grouping
-    x$.group <- apply(x[, group_vars, drop = FALSE], 1, function(row) paste(row, collapse = "-"))
-    p <- ggplot2::ggplot(x, ggplot2::aes(x = density, y = .data[[col_est]], color = .group, fill = .group)) +
+    x$.group <- apply(x[, group_vars, drop = FALSE], 1,
+                      function(row) paste(row, collapse = "-"))
+    p <- ggplot2::ggplot(x, ggplot2::aes(x = density,
+                                         y = .data[[col_est]],
+                                         color = .data[[".group"]],
+                                         fill = .data[[".group"]])) +
       ggplot2::geom_ribbon(ggplot2::aes(ymin = .data[[col_low]], ymax = .data[[col_upp]]), alpha = 0.2, color = "transparent") +
       ggplot2::geom_line(linewidth = 1) +
       ggplot2::labs(y = "Expected Recruitment", color = "Regime", fill = "Regime")
