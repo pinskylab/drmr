@@ -18,27 +18,35 @@ experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](h
 install.packages("<package>", type = "source")
 ```
 
-> Moreover, we recommend installing
-> [`instantiate`](https://github.com/wlandau/instantiate/) from GitHub
-> instead of CRAN.
-
 `drmr` (pronounced *drummer*) is an `R` package for fitting dynamic
 range models to spatiotemporal data on species abundance. Dynamic range
 models are spatial population models in which demographic rates (e.g.,
 reproduction or mortality) are influenced by the environment. Inference
 is carried out in a Bayesian framework via Markov Chain Monte Carlo
-(MCMC) samples available in `Stan`.
+(MCMC) and Variational Inference algorithms available in `Stan`.
 
 For details, please see Vignettes linked below and [da Cunha Godoy et
 al. 2026](https://ecoevorxiv.org/repository/view/12564/).
 
 ### Installation
 
-The installation of the development version from GitHub can be done via
+`drmr` compiles its Stan models during installation, so it needs
+CmdStan. Before you install `drmr`, install the `cmdstanr` package and
+CmdStan 2.38.0:
 
 ``` r
-remotes::install_github("pinskylab/drmr")
-## or devtools::install_github("pinskylab/drmr")
+install.packages("cmdstanr",
+                 repos = c("https://stan-dev.r-universe.dev",
+                           getOption("repos")))
+cmdstanr::install_cmdstan(version = "2.38.0")
+```
+
+Then install `drmr` using:
+
+``` r
+install.packages("drmr",
+                 repos = c(pinskylab = "https://pinskylab.r-universe.dev",
+                           CRAN = "https://cloud.r-project.org"))
 ```
 
 ### Vignettes
@@ -52,5 +60,7 @@ remotes::install_github("pinskylab/drmr")
   densities](https://pinskylab.github.io/drmr/articles/init.html)
 - [Parameterization of the density
   functions](https://pinskylab.github.io/drmr/articles/parametrization.html)
+- [Prior predictive
+  checks](https://pinskylab.github.io/drmr/articles/prior-pred-check.html)
 - [Advanced
   features](https://pinskylab.github.io/drmr/articles/advanced-features.html)
