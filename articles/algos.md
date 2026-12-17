@@ -198,8 +198,8 @@ drm_lapl <-
       Stan can't start sampling from this initial value.
     Initial log joint probability = -9650.89
         Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes
-    Exception: Exception: gamma_lpdf: Inverse scale parameter[1] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-    '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+    Exception: Exception: gamma_lpdf: Inverse scale parameter[1] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+    '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
     Error evaluating model log probability: Non-finite gradient.
           99       84.2605     0.0200764       12.8812           1           1      125
         Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes

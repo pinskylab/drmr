@@ -139,7 +139,7 @@ my_drm <-
 
     Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
 
-    Chain 1 Exception: gamma_lpdf: Random variable is inf, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+    Chain 1 Exception: gamma_lpdf: Random variable is inf, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 
     Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 
@@ -168,12 +168,12 @@ my_drm <-
     Chain 1 Iteration: 1800 / 2000 [ 90%]  (Sampling)
     Chain 1 Iteration: 1900 / 2000 [ 95%]  (Sampling)
     Chain 1 Iteration: 2000 / 2000 [100%]  (Sampling)
-    Chain 1 finished in 2.1 seconds.
+    Chain 1 finished in 2.4 seconds.
     Chain 2 Iteration:    1 / 2000 [  0%]  (Warmup) 
 
     Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
 
-    Chain 2 Exception: gamma_lpdf: Random variable is inf, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+    Chain 2 Exception: gamma_lpdf: Random variable is inf, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 
     Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 
@@ -202,12 +202,12 @@ my_drm <-
     Chain 2 Iteration: 1800 / 2000 [ 90%]  (Sampling)
     Chain 2 Iteration: 1900 / 2000 [ 95%]  (Sampling)
     Chain 2 Iteration: 2000 / 2000 [100%]  (Sampling)
-    Chain 2 finished in 2.0 seconds.
+    Chain 2 finished in 2.3 seconds.
     Chain 3 Iteration:    1 / 2000 [  0%]  (Warmup) 
 
     Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
 
-    Chain 3 Exception: gamma_lpdf: Random variable is inf, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+    Chain 3 Exception: gamma_lpdf: Random variable is inf, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 
     Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 
@@ -236,12 +236,12 @@ my_drm <-
     Chain 3 Iteration: 1800 / 2000 [ 90%]  (Sampling)
     Chain 3 Iteration: 1900 / 2000 [ 95%]  (Sampling)
     Chain 3 Iteration: 2000 / 2000 [100%]  (Sampling)
-    Chain 3 finished in 2.2 seconds.
+    Chain 3 finished in 2.5 seconds.
     Chain 4 Iteration:    1 / 2000 [  0%]  (Warmup) 
 
     Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
 
-    Chain 4 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+    Chain 4 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 
     Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 
@@ -251,7 +251,7 @@ my_drm <-
 
     Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
 
-    Chain 4 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+    Chain 4 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 
     Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 
@@ -280,11 +280,11 @@ my_drm <-
     Chain 4 Iteration: 1800 / 2000 [ 90%]  (Sampling)
     Chain 4 Iteration: 1900 / 2000 [ 95%]  (Sampling)
     Chain 4 Iteration: 2000 / 2000 [100%]  (Sampling)
-    Chain 4 finished in 2.1 seconds.
+    Chain 4 finished in 2.4 seconds.
 
     All 4 chains finished successfully.
-    Mean chain execution time: 2.1 seconds.
-    Total execution time: 8.9 seconds.
+    Mean chain execution time: 2.4 seconds.
+    Total execution time: 9.9 seconds.
 
     Warning: 4 of 4000 (0.0%) transitions ended with a divergence.
     See https://mc-stan.org/misc/warnings for details.

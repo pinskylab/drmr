@@ -104,170 +104,170 @@ if (instantiate::stan_cmdstan_exists()) {
 #> 
 #> Chain 1 Iteration:    1 / 2000 [  0%]  (Warmup) 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 1 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 1 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 1 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 1 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 1 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 1 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 1 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 1 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 1 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 1 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 1 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 1 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 1 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 1 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 1 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
 #> Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 1 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 1 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 1 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 1 
@@ -295,144 +295,144 @@ if (instantiate::stan_cmdstan_exists()) {
 #> Chain 1 finished in 3.7 seconds.
 #> Chain 2 Iteration:    1 / 2000 [  0%]  (Warmup) 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 2 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 2 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 2 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 2 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 2 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 2 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 2 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 2 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 2 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 2 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 2 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 2 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 2 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 2 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 2 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 2 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 2 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 2 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 2 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
 #> Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 2 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 2 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 2 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 2 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 2 
@@ -457,59 +457,59 @@ if (instantiate::stan_cmdstan_exists()) {
 #> Chain 2 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
 #> Chain 2 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 #> Chain 2 Iteration: 2000 / 2000 [100%]  (Sampling) 
-#> Chain 2 finished in 5.1 seconds.
+#> Chain 2 finished in 5.2 seconds.
 #> Chain 3 Iteration:    1 / 2000 [  0%]  (Warmup) 
 #> Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 3 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 3 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 3 
 #> Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 3 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 3 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 3 
 #> Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 3 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 3 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 3 
 #> Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 3 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 3 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 3 
 #> Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 3 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 3 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 3 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 3 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 3 
 #> Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 3 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 3 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 3 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 3 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 3 
 #> Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 3 Exception: Exception: gamma_lpdf: Inverse scale parameter[4] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 3 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 3 Exception: Exception: gamma_lpdf: Inverse scale parameter[4] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 3 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 3 
 #> Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 3 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 3 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 3 
 #> Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 3 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 3 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 3 
 #> Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 3 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 3 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 3 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 3 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 3 
@@ -534,48 +534,48 @@ if (instantiate::stan_cmdstan_exists()) {
 #> Chain 3 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
 #> Chain 3 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 #> Chain 3 Iteration: 2000 / 2000 [100%]  (Sampling) 
-#> Chain 3 finished in 3.9 seconds.
+#> Chain 3 finished in 4.0 seconds.
 #> Chain 4 Rejecting initial value:
 #> Chain 4   Log probability evaluates to log(0), i.e. negative infinity.
 #> Chain 4   Stan can't start sampling from this initial value.
 #> Chain 4 Iteration:    1 / 2000 [  0%]  (Warmup) 
 #> Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 4 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 4 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 4 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 4 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 4 
 #> Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 4 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 4 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 4 Exception: Exception: gamma_lpdf: Inverse scale parameter[2] is 0, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 4 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 4 
 #> Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 4 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 4 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 4 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 4 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 4 
 #> Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 4 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 4 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 4 Exception: Exception: gamma_lpdf: Inverse scale parameter[3] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 4 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 4 
 #> Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 4 Exception: Exception: gamma_lpdf: Inverse scale parameter[6] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 4 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 4 Exception: Exception: gamma_lpdf: Inverse scale parameter[6] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 4 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 4 
 #> Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 4 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 4 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 4 
 #> Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 4 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 428, column 2 to column 52)
+#> Chain 4 Exception: gamma_lpdf: Random variable is 0, but must be positive finite! (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 428, column 2 to column 52)
 #> Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 4 
@@ -583,14 +583,14 @@ if (instantiate::stan_cmdstan_exists()) {
 #> Chain 4 Iteration:  200 / 2000 [ 10%]  (Warmup) 
 #> Chain 4 Iteration:  300 / 2000 [ 15%]  (Warmup) 
 #> Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 4 Exception: Exception: gamma_lpdf: Inverse scale parameter[11] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 4 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 4 Exception: Exception: gamma_lpdf: Inverse scale parameter[11] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 4 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 4 
 #> Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
-#> Chain 4 Exception: Exception: gamma_lpdf: Inverse scale parameter[9] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-#> Chain 4 '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
+#> Chain 4 Exception: Exception: gamma_lpdf: Inverse scale parameter[9] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+#> Chain 4 '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
 #> Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 #> Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 #> Chain 4 
@@ -612,28 +612,28 @@ if (instantiate::stan_cmdstan_exists()) {
 #> Chain 4 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
 #> Chain 4 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 #> Chain 4 Iteration: 2000 / 2000 [100%]  (Sampling) 
-#> Chain 4 finished in 3.5 seconds.
+#> Chain 4 finished in 3.6 seconds.
 #> 
 #> All 4 chains finished successfully.
-#> Mean chain execution time: 4.0 seconds.
-#> Total execution time: 16.4 seconds.
+#> Mean chain execution time: 4.1 seconds.
+#> Total execution time: 16.8 seconds.
 #> 
 #> Warning: 296 of 4000 (7.0%) transitions ended with a divergence.
 #> See https://mc-stan.org/misc/warnings for details.
 #> Running standalone generated quantities after 4 MCMC chains, 1 chain at a time ...
 #> 
-#> Chain 1  Elapsed Time: 0.111 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 0.09 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
-#> Chain 2  Elapsed Time: 0.108 seconds (Generated Quantities) 
+#> Chain 2  Elapsed Time: 0.09 seconds (Generated Quantities) 
 #> Chain 2 finished in 0.0 seconds.
-#> Chain 3  Elapsed Time: 0.108 seconds (Generated Quantities) 
+#> Chain 3  Elapsed Time: 0.092 seconds (Generated Quantities) 
 #> Chain 3 finished in 0.0 seconds.
-#> Chain 4  Elapsed Time: 0.108 seconds (Generated Quantities) 
+#> Chain 4  Elapsed Time: 0.091 seconds (Generated Quantities) 
 #> Chain 4 finished in 0.0 seconds.
 #> 
 #> All 4 chains finished successfully.
 #> Mean chain execution time: 0.0 seconds.
-#> Total execution time: 1.0 seconds.
+#> Total execution time: 0.9 seconds.
 #>     patch year     mean        sd     rhat    ess_bulk        q5      q50
 #> 1       1 1982  1.01000  0.000000       NA          NA  1.010000  1.01000
 #> 2       1 1983 13.16202  5.251847 1.537594    7.178370  7.740714 11.03533
