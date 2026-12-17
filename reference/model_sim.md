@@ -1,57 +1,49 @@
-# Generate a random sample from a model's predictive distribution given a set of parameters
+# Simulate from a DRM given a data list and parameters
 
-Generates samples from the predictive distribution of a model given a
-set of parameters. This is primarily used for prior predictive checks
-and simulation studies.
+The engine behind
+[`sim_drm()`](https://pinskylab.github.io/drmr/reference/sim_drm.md) and
+[`prior_pred_drm()`](https://pinskylab.github.io/drmr/reference/prior_pred_drm.md).
+It follows the transformed parameters block of `drm.stan` and the random
+number generator `drmsdm_rng`.
 
 ## Usage
 
 ``` r
-model_sim(dat, model, selectivity, pars, ...)
+model_sim(dat, pars)
 ```
 
 ## Arguments
 
 - dat:
 
-  A `list` containing the data and prior parameters, typically generated
-  by
-  [`make_data()`](https://pinskylab.github.io/drmr/reference/make_data.md)
-  or
-  [`make_data_sdm()`](https://pinskylab.github.io/drmr/reference/make_data_sdm.md).
-
-- model:
-
-  A `character` string specifying the model type. Must be either "drm"
-  or "sdm". Defaults to "drm".
-
-- selectivity:
-
-  a numeric `vector` with the same length as the number of age-groups.
+  a `list` created by
+  [`make_data()`](https://pinskylab.github.io/drmr/reference/make_data.md).
+  The function ignores the response `y`.
 
 - pars:
 
-  a named `list` of model parameters.
-
-- ...:
-
-  parameters passed on to `pop_dyn`.
+  a named `list` of parameters. See
+  [`sim_drm()`](https://pinskylab.github.io/drmr/reference/sim_drm.md).
 
 ## Value
 
-A `list` containing samples drawn from the prior distributions of the
-model parameters.
+A `list` with the elements below. Vectors follow the row order of `dat`:
+by site, then by time.
 
-## Details
+- `y`: simulated densities.
 
-See [this
-link](https://forum.posit.co/t/how-to-solve-no-visible-binding-for-global-variable-note/28887/3)
-for the [rlang::.data](https://rlang.r-lib.org/reference/dot-data.html)
-import.
+- `mu`: expected density, \\\mu\_{t, i}\\.
 
-## See also
+- `rho`: probability of a zero, \\\rho\_{t, i}\\.
 
-[`prior_inits()`](https://pinskylab.github.io/drmr/reference/prior_inits.md)
+- `log_rec`: log-recruitment linear predictor, \\\psi\_{t, i}\\, with
+  its random effects.
+
+- `surv`: survival before fishing mortality, \\s\_{t, i}\\.
+
+- `lambda`: expected density by age, time, and site.
+
+- `pars`: `pars` plus the random effects drawn.
 
 ## Author
 

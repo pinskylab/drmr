@@ -14,8 +14,12 @@ plot(x, variables = NULL, type = c("trace", "density"), ask = NULL, ...)
 
 - x:
 
-  An object of class `drmrmodels`. Typically, the output of a `fit_drm`
-  or `fit_sdm` call.
+  An object of class `drmrmodels` (`adrm` or `sdm`). Typically, the
+  output of a
+  [`fit_drm()`](https://pinskylab.github.io/drmr/reference/fit_drm.md)
+  or
+  [`fit_sdm()`](https://pinskylab.github.io/drmr/reference/fit_sdm.md)
+  call.
 
 - variables:
 

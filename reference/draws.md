@@ -22,7 +22,12 @@ draws(
 
 - x:
 
-  An object of class `adrm` or `sdm`.
+  An object of class `drmrmodels` (`adrm` or `sdm`). Typically, the
+  output of a
+  [`fit_drm()`](https://pinskylab.github.io/drmr/reference/fit_drm.md)
+  or
+  [`fit_sdm()`](https://pinskylab.github.io/drmr/reference/fit_sdm.md)
+  call.
 
 - ...:
 

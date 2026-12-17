@@ -5,7 +5,11 @@ Safely modifies a named `list`.
 ## Usage
 
 ``` r
-safe_modify(original, replacements)
+safe_modify(
+  original,
+  replacements,
+  re_codes = c(none = 0, rec = 1, surv = 2, dens = 3)
+)
 ```
 
 ## Arguments
@@ -18,6 +22,11 @@ safe_modify(original, replacements)
 
   a named `list` containing elements to be modified in the `original`
   `list`.
+
+- re_codes:
+
+  a named `numeric` vector with the valid codes of the random effect
+  toggles (`ar_re`, `iid_re`, and `sp_re`).
 
 ## Value
 

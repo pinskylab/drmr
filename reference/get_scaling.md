@@ -5,14 +5,15 @@ Using results from Rue and Held 2005 and Morris et al. 2019.
 ## Usage
 
 ``` r
-get_scaling(adj)
+get_scaling(a)
 ```
 
 ## Arguments
 
-- adj:
+- a:
 
-  adjacency `matrix`
+  a symmetric 0/1 or `logical` adjacency `matrix` with an empty
+  diagonal.
 
 ## Value
 

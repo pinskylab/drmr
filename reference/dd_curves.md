@@ -15,7 +15,7 @@ dd_curves(
   newdata = NULL,
   n_pts = 100,
   summary = TRUE,
-  prob = 0.95,
+  prob = 0.9,
   ...
 )
 ```
@@ -24,12 +24,13 @@ dd_curves(
 
 - object:
 
-  An object of class `adrm`, typically the output of
-  [`fit_drm()`](https://pinskylab.github.io/drmr/reference/fit_drm.md).
+  The output from the
+  [`fit_drm()`](https://pinskylab.github.io/drmr/reference/fit_drm.md)
+  function.
 
 - ...:
 
-  Additional arguments.
+  Additional arguments passed to methods.
 
 - density_grid:
 
@@ -48,17 +49,30 @@ dd_curves(
 
 - summary:
 
-  Logical. If `TRUE`, returns posterior quantiles. If `FALSE`, returns
-  the raw posterior draws.
+  Logical. If `TRUE` (the default), returns the quantiles of the
+  posterior predictions. If `FALSE`, returns the raw posterior draws.
 
 - prob:
 
-  Numeric. Credible interval probability mass. Defaults to 0.95.
+  A numeric scalar in \\(0, 1)\\ specifying the probability mass of the
+  equal-tailed credible interval. Defaults to `0.9`, which produces a
+  90% credible interval (i.e., the 5th and 95th percentiles) together
+  with the median.
 
 ## Value
 
 A `data.frame` of class `dd_curve` (if `summary = TRUE`) containing the
 Stock-Recruitment evaluations.
+
+## Details
+
+The function builds the design matrix again from `newdata`. Terms that
+depend on the data, such as
+[`scale()`](https://rdrr.io/r/base/scale.html) or
+[`poly()`](https://rdrr.io/r/stats/poly.html), take their values from
+`newdata`, not from the training data. To standardize a covariate, use
+the mean and standard deviation from the training data. A factor must
+have the same levels as in the training data.
 
 ## Author
 

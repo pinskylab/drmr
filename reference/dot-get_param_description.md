@@ -20,4 +20,5 @@ Internal helper to generate parameter descriptions
 
 - model:
 
-  A list of covariate names extracted from the model object
+  A `character` string specifying the model type. Must be either "drm"
+  or "sdm". Defaults to "drm".

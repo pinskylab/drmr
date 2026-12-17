@@ -6,8 +6,10 @@ articles:
   algos: algos.html
   get-started: get-started.html
   init: init.html
+  model-parameters: model-parameters.html
   parametrization: parametrization.html
-last_built: 2026-09-28T15:23Z
+  prior-pred-check: prior-pred-check.html
+last_built: 2026-12-17T16:07Z
 urls:
   reference: https://pinskylab.github.io/drmr/reference
   article: https://pinskylab.github.io/drmr/articles

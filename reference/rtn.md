@@ -12,7 +12,7 @@ rtn(n, mean = 0, sd = 1, range = c(0, Inf))
 
 - n:
 
-  An `integer` specifying the number of random samples to generate.
+  An `integer` specifying the number of random numbers to generate.
 
 - mean:
 

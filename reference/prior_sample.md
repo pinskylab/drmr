@@ -2,7 +2,9 @@
 
 Generates samples from the prior distributions of the model parameters.
 This is primarily used for prior predictive checks or to generate
-initial values for MCMC.
+initial values for MCMC. The values of `w_s_raw` (ICAR random effects)
+are independent standard normal starting values, not draws from the ICAR
+prior.
 
 ## Usage
 

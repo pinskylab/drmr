@@ -14,7 +14,7 @@ prior_inits(dat, chains, model = "drm")
 
 - dat:
 
-  A list containing the data and prior parameters, typically generated
+  A `list` containing the data and prior parameters, typically generated
   by
   [`make_data()`](https://pinskylab.github.io/drmr/reference/make_data.md)
   or

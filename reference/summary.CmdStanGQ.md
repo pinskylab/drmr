@@ -22,4 +22,5 @@ summary(object, probs = c(0.05, 0.5, 0.95), ...)
 
 - ...:
 
-  Additional arguments (ignored).
+  Additional arguments passed to the `$summary()` method of the
+  underlying `cmdstanr` object.

@@ -1,7 +1,7 @@
 # Predictions based on DRM.
 
 Considering a new dataset (across the same sites), computes predictions
-based on the DRM passed as `drm`.
+based on a fitted DRM.
 
 ## Usage
 
@@ -9,7 +9,7 @@ based on the DRM passed as `drm`.
 # S3 method for class 'adrm'
 predict(
   object,
-  new_data,
+  newdata,
   past_data,
   f_test,
   type = "predictive",
@@ -17,19 +17,17 @@ predict(
   cores = 1,
   ...
 )
-
-predict_drm(...)
 ```
 
 ## Arguments
 
 - object:
 
-  An `adrm` object containing the output from the
+  The output from the
   [`fit_drm()`](https://pinskylab.github.io/drmr/reference/fit_drm.md)
   function.
 
-- new_data:
+- newdata:
 
   a `data.frame` with the dataset at which we wish to obtain
   predictions.
@@ -43,7 +41,7 @@ predict_drm(...)
 - f_test:
 
   a `matrix` informing the instantaneous fishing mortality rates at each
-  age (columns) and timepoint (rows).
+  age (rows) and time point (columns).
 
 - type:
 
@@ -59,18 +57,18 @@ predict_drm(...)
 
 - seed:
 
-  a seed used for the predictions. predictions are obtained through
+  a seed used for the predictions. Predictions are obtained through
   Monte Carlo samples from the posterior predictive distribution.
   Therefore, a `seed` is needed to ensure the results' reproducibility.
 
 - cores:
 
-  number of threads used to compute the predictions. If four chains were
-  used in the `drm`, then four (or less) threads are recommended.
+  number of threads used for the computations. If four chains were used
+  to fit the model, then four (or less) threads are recommended.
 
 - ...:
 
-  params to be passed to `predict.adrm`
+  additional parameters to be passed to `$generate_quantities`
 
 ## Value
 
@@ -79,10 +77,18 @@ predictive distribution for predictions.
 
 ## Details
 
-The current version of the code reorders the data where predictions are
-needed is ordered by "site" and "site" and, in addition, the sites MUST
-match ones used to obtain the parameters' estimates from the the `drm`
-object.
+The function sorts `newdata` by site, in the site order of the training
+data, and then by time. Each site used to fit `object` must appear
+exactly once in each year of `newdata`. The years in `newdata` must be
+consecutive and must start in the year after the last training year.
+
+The function builds the design matrices again from `newdata`. Terms that
+depend on the data, such as
+[`scale()`](https://rdrr.io/r/base/scale.html) or
+[`poly()`](https://rdrr.io/r/stats/poly.html), take their values from
+`newdata`, not from the training data. To standardize a covariate, use
+the mean and standard deviation from the training data. A factor must
+have the same levels as in the training data.
 
 ## See also
 

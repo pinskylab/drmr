@@ -1,6 +1,6 @@
-# Plot Effects_Drminal Relationships for ADRM Objects
+# Plot the relationships computed by effects_drm()
 
-Automatically plots the effects_drminal relationship computed by
+Automatically plots the relationship computed by
 [`effects_drm()`](https://pinskylab.github.io/drmr/reference/effects_drm.md).
 If `ggplot2` is installed, it returns a ggplot object; otherwise, it
 falls back to base R graphics.

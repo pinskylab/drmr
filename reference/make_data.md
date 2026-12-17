@@ -19,13 +19,12 @@ make_data(
   age_selectivity,
   ages_movement,
   adj_mat = matrix(0, ncol = 1, nrow = 1),
+  areas = NULL,
   amat = NULL,
   weight = NULL,
   .toggles,
   .priors,
-  family = "gamma",
-  reorder = TRUE,
-  phi_hat = FALSE
+  family = "gamma"
 )
 ```
 
@@ -46,13 +45,15 @@ make_data(
 
 - init_data:
 
-  an optional vector (of length n_ages - 1) to initialize the population
-  dynamics.
+  an optional vector with the log-densities at the first time point.
+  Without density dependence, give ages 2 to `n_ages` (length
+  `n_ages - 1`). With density dependence, give ages 1 to `n_ages`
+  (length `n_ages`).
 
 - f_mort:
 
   an optional `matrix` informing the instantaneous fishing mortality
-  rates at each age (columns) and timepoint (rows).
+  rates at each age (rows) and time point (columns).
 
 - m:
 
@@ -94,12 +95,44 @@ make_data(
   group. A value of `0` indicates the corresponding age group is static,
   while `1` indicates movement is allowed. For example,
   `c(0, 0, 1, 1, 0)` specifies that age groups 1, 2, and 5 are static,
-  while 3 and 4 are mobile.
+  while 3 and 4 are mobile. If you omit `ages_movement`, age 1
+  (recruits) is static and all other age groups move. This default is
+  the same as `ages_movement = 2`.
 
 - adj_mat:
 
   an adjacency `matrix` of dimensions `sites` \\\times\\ `sites`. Its
-  elements are 1 if two sites are neighbors and zero otherwise.
+  elements are 1 if two sites are neighbors and zero otherwise. Its rows
+  and columns follow the order of `levels(factor(site))`. Movement uses
+  the values: entry \\(i, j)\\ is the relative rate at which individuals
+  at site \\i\\ move to site \\j\\, and each row is scaled to sum to 1.
+  The ICAR random effects (`sp_re`) use only which entries are positive,
+  in either direction. If the sites form more than one connected group,
+  each group gets its own sum-to-zero constraint and scaling factor, and
+  each site with no neighbors gets an independent effect
+  (Freni-Sterrantino et al., 2018). See
+  [`icar_data()`](https://pinskylab.github.io/drmr/reference/icar_data.md).
+
+- areas:
+
+  an optional `numeric vector` with the area of each site. All values
+  must be positive. `NULL` (the default) means an area of 1 for each
+  site, with a warning when the model uses the areas. Two parts of the
+  model use `areas`:
+
+  - Movement converts density to abundance (density times area), moves
+    the abundance, and converts it back to density. So movement does not
+    change the total abundance. Individuals at a site with no neighbors
+    stay at that site.
+
+  - Density dependence with `acc_dd = 1` uses the mean SSB density of
+    the region, weighted by area.
+
+  Only the ratios between areas matter, so any unit works. We recommend
+  a named vector: the function matches the names to the site names and
+  ignores extra names. An unnamed vector must follow the order of
+  `levels(factor(site))`, which is also the order of the rows of
+  `adj_mat`.
 
 - amat:
 
@@ -125,14 +158,20 @@ make_data(
   - `est_init`: 1 to estimate initial values for lambda and 0 otherwise.
 
   - `minit`: 1 to use mortality to estimate initial age classes and 0
-    otherwise.
+    otherwise. With density-dependent recruitment, 1 starts from the
+    equilibrium age structure at the first time point, and 2 starts from
+    the equilibrium age structure times a scale \\d\\ that the model
+    estimates, with \\\log d \sim N(\\`pr_linit_scale_mu`,
+    `pr_linit_scale_sd`\\)\\. The value 2 needs density-dependent
+    recruitment.
 
-  - `rec_dd`: 0 for Ricker, 1 for Beverton-Holt, and 2 (default) for no
-    density dependence.
+  - `rec_dd`: "ricker" for Ricker, "bh" for Beverton-Holt, and "none"
+    (default) for no density dependence.
 
   - `acc_dd`: 0 for recruitment to depend on the SSB of the patch
     (default), and 1 for recruitment to depend on the "global" (i.e.,
-    the whole study region) SSB.
+    the whole study region) SSB. The global SSB is the mean SSB density
+    of the patches, weighted by `areas`.
 
   - `ar_re`: a `character`. It assumes one of the following values:
     "none" no AR, "rec" AR(1) for recruitment, "surv" AR(1) for survival
@@ -150,7 +189,11 @@ make_data(
 
 - .priors:
 
-  a `list` of priors hyperparameters.
+  a `list` of priors hyperparameters. A prior of the regression
+  coefficients (`pr_beta_*`) takes one value, which applies to all the
+  coefficients, or one value for each column of its design matrix. The
+  scales of the priors on the random effect SDs (`pr_sigma_*_scale`)
+  must be positive.
 
 - family:
 
@@ -162,26 +205,17 @@ make_data(
   - `"lognormal"`: log-normal parametrized in terms of its mean;
 
   - `"loglogistic"`: log-logistic parametrized in terms of its median
-    (usual parametrization);
-
-  - `"lognormal_legacy"`: log-normal with its usual parametrization;
-
-- reorder:
-
-  a `boolean` telling whether the data needs to be reordered. The
-  default is TRUE and means the data points will be ordered by site and
-  time, respectively.
-
-- phi_hat:
-
-  a `boolean` indicating whether the prior on `phi` should be determined
-  through the data (using
-  [`get_phi_hat()`](https://pinskylab.github.io/drmr/reference/get_phi_hat.md)).
+    (usual parametrization) and shape `phi`. Its mean is finite only
+    when `phi` \> 1.
 
 ## Value
 
 A `list` containing the data and settings to be used as input for the
 Stan model.
+
+## Details
+
+The function sorts the data by site and then by time.
 
 ## Author
 

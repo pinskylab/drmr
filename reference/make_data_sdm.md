@@ -9,14 +9,12 @@ make_data_sdm(
   y,
   time,
   site,
-  z,
+  x_t,
   x,
   adj_mat = matrix(0, ncol = 1, nrow = 1),
   .toggles,
   .priors,
-  family = "gamma",
-  reorder = TRUE,
-  phi_hat = FALSE
+  family = "gamma"
 )
 ```
 
@@ -35,7 +33,7 @@ make_data_sdm(
 
   a `vector` indicating the sites associated to each element of `y`.
 
-- z:
+- x_t:
 
   a design `matrix` of variables associated to the probability of
   absence at each site/time.
@@ -47,7 +45,14 @@ make_data_sdm(
 - adj_mat:
 
   an adjacency `matrix` of dimensions `sites` \\\times\\ `sites`. Its
-  elements are 1 if two sites are neighbors and zero otherwise.
+  elements are 1 if two sites are neighbors and zero otherwise. Its rows
+  and columns follow the order of `levels(factor(site))`. The ICAR
+  random effects (`sp_re`) use only which entries are positive, in
+  either direction. If the sites form more than one connected group,
+  each group gets its own sum-to-zero constraint and scaling factor, and
+  each site with no neighbors gets an independent effect
+  (Freni-Sterrantino et al., 2018). See
+  [`icar_data()`](https://pinskylab.github.io/drmr/reference/icar_data.md).
 
 - .toggles:
 
@@ -67,7 +72,11 @@ make_data_sdm(
 
 - .priors:
 
-  a `list` of priors hyperparameters.
+  a `list` of priors hyperparameters. A prior of the regression
+  coefficients (`pr_beta_*`) takes one value, which applies to all the
+  coefficients, or one value for each column of its design matrix. The
+  scales of the priors on the random effect SDs (`pr_sigma_*_scale`)
+  must be positive.
 
 - family:
 
@@ -79,26 +88,17 @@ make_data_sdm(
   - `"lognormal"`: log-normal parametrized in terms of its mean;
 
   - `"loglogistic"`: log-logistic parametrized in terms of its median
-    (usual parametrization);
-
-  - `"lognormal_legacy"`: log-normal with its usual parametrization;
-
-- reorder:
-
-  a `boolean` telling whether the data needs to be reordered. The
-  default is TRUE and means the data points will be ordered by site and
-  time, respectively.
-
-- phi_hat:
-
-  a `boolean` indicating whether the prior on `phi` should be determined
-  through the data (using
-  [`get_phi_hat()`](https://pinskylab.github.io/drmr/reference/get_phi_hat.md)).
+    (usual parametrization) and shape `phi`. Its mean is finite only
+    when `phi` \> 1.
 
 ## Value
 
 A `list` containing the data and settings to be used as input for the
 Stan model.
+
+## Details
+
+The function sorts the data by site and then by time.
 
 ## Author
 

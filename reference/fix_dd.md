@@ -12,11 +12,11 @@ fix_dd(x)
 
 - x:
 
-  a `character`
+  a `character` or `numeric` scalar.
 
 ## Value
 
-An `integer`.
+A `numeric` scalar.
 
 ## Author
 

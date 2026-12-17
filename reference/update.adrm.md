@@ -13,12 +13,14 @@ update(object, ...)
 
 - object:
 
-  An object of class `adrm`.
+  The output from the
+  [`fit_drm()`](https://pinskylab.github.io/drmr/reference/fit_drm.md)
+  function.
 
 - ...:
 
   Arguments to be updated in the new call (e.g., .data, formula_zero,
-  iter_sampling).
+  algo_args).
 
 ## Value
 

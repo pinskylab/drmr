@@ -5,20 +5,18 @@ Age-specific expected densities based on DRM.
 ## Usage
 
 ``` r
-ages_edens(drm, new_data = NULL, f_test = NULL, cores = 1)
-
-lambda_drm(...)
+ages_edens(object, newdata = NULL, f_test = NULL, cores = 1)
 ```
 
 ## Arguments
 
-- drm:
+- object:
 
-  A `list` object containing the output from the
-  [fit_drm](https://pinskylab.github.io/drmr/reference/fit_drm.md)
+  The output from the
+  [`fit_drm()`](https://pinskylab.github.io/drmr/reference/fit_drm.md)
   function.
 
-- new_data:
+- newdata:
 
   a `data.frame` with the dataset at which we wish to obtain
   predictions.
@@ -26,21 +24,27 @@ lambda_drm(...)
 - f_test:
 
   a `matrix` informing the instantaneous fishing mortality rates at each
-  age (columns) and timepoint (rows).
+  age (rows) and time point (columns).
 
 - cores:
 
-  number of threads used for the forecast. If four chains were used in
-  the `drm`, then four (or less) threads are recommended.
-
-- ...:
-
-  params to be passed to `age_edens`
+  number of threads used for the computations. If four chains were used
+  to fit the model, then four (or less) threads are recommended.
 
 ## Value
 
 an object of class `"CmdStanGQ"` containing samples for the posterior
 predictive distribution for forecasting.
+
+## Details
+
+The function builds the design matrices again from `newdata`. Terms that
+depend on the data, such as
+[`scale()`](https://rdrr.io/r/base/scale.html) or
+[`poly()`](https://rdrr.io/r/stats/poly.html), take their values from
+`newdata`, not from the training data. To standardize a covariate, use
+the mean and standard deviation from the training data. A factor must
+have the same levels as in the training data.
 
 ## Author
 

@@ -1,29 +1,32 @@
-# Simulate AR(1)
+# Simulate a zero-mean AR(1) process
 
-Simulate AR(1)
+Follows `drm.stan`: \\z_1 = \sigma w_1\\ and \\z_t = \alpha z\_{t - 1} +
+\sigma w_t\\, where the \\w_t\\ are independent standard normal draws.
+The first value does not come from the stationary distribution.
 
 ## Usage
 
 ``` r
-sim_ar(pars, n_time)
+sim_ar(n_time, alpha, sigma)
 ```
 
 ## Arguments
 
-- pars:
-
-  a named `list` with two elements: `alpha` (representing the temporal
-  autocorrelation parameter) and `tau` representing the conditional
-  standard deviation of the AR(1) process.
-
 - n_time:
 
-  number of time points
+  number of time points.
+
+- alpha:
+
+  autocorrelation parameter, between -1 and 1.
+
+- sigma:
+
+  conditional standard deviation.
 
 ## Value
 
-a `vector` of length `n_time` representing a realization of a zero-mean
-AR(1) process.
+a `numeric` vector of length `n_time`.
 
 ## Author
 

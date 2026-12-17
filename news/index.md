@@ -1,5 +1,192 @@
 # Changelog
 
+## drmr 1.1.3
+
+- Fixed a bug in `effects_drm`. The documented default and code were not
+  matching.
+
+- [`effects_drm()`](https://pinskylab.github.io/drmr/reference/effects_drm.md)
+  now uses the complementary log-log link for `process = "pabs"` when
+  the model has `cloglog = 1`. Before, it always used the logit link.
+  With `process = "surv"`, it now stops with a clear message when the
+  model has `est_surv = 0`.
+
+- Removed `lambda_drm()`, `predict_drm()`, and `predict_sdm()`. They
+  were deprecated in 0.3.1. Use
+  [`ages_edens()`](https://pinskylab.github.io/drmr/reference/age_dens.md)
+  and [`predict()`](https://rdrr.io/r/stats/predict.html) instead.
+
+- Removed the `phi_hat` argument of
+  [`make_data()`](https://pinskylab.github.io/drmr/reference/make_data.md)
+  and
+  [`make_data_sdm()`](https://pinskylab.github.io/drmr/reference/make_data_sdm.md).
+  To set the prior on $`\phi`$, use `pr_phi_a` and `pr_phi_b` in
+  `.priors`.
+
+- Renamed some arguments. The old names no longer work.
+
+  - `new_data` is now `newdata` in
+    [`predict()`](https://rdrr.io/r/stats/predict.html) and
+    [`ages_edens()`](https://pinskylab.github.io/drmr/reference/age_dens.md).
+  - `drm` is now `object` in
+    [`ages_edens()`](https://pinskylab.github.io/drmr/reference/age_dens.md).
+  - `z` is now `x_t` in
+    [`make_data_sdm()`](https://pinskylab.github.io/drmr/reference/make_data_sdm.md).
+  - `lambda_obj` is now `object` in
+    [`summarise_adens()`](https://pinskylab.github.io/drmr/reference/summarise_adens.md).
+
+- `family` now takes only `"gamma"` (the default), `"lognormal"`, or
+  `"loglogistic"`. The options `"lognormal_legacy"` and `"truncnorm"`
+  are removed, and so are the parameter `sigma_obs` and the priors
+  `pr_sigma_obs_mu` and `pr_sigma_obs_sd`. Fits made with the removed
+  families in earlier versions no longer work with
+  [`predict()`](https://rdrr.io/r/stats/predict.html),
+  [`fitted()`](https://rdrr.io/r/stats/fitted.values.html), or
+  [`log_lik()`](https://pinskylab.github.io/drmr/reference/loglik.md).
+  Refit them with one of the three families.
+
+- The priors on the random effect SDs `sigma_t`, `sigma_i`, and
+  `sigma_s` changed. Each one is now a Cauchy distribution truncated to
+  positive values. The default is a half-Cauchy distribution with
+  location 0 and scale 1. Before, the default prior on the log of each
+  SD was $`\mathrm{N}(-2, 0.25)`$. Results of models with random effects
+  change, so refit them. The hyperparameters in `.priors` have new
+  names, and the old names no longer work:
+
+  - `pr_lsigma_t_mu` and `pr_lsigma_t_sd` are now `pr_sigma_t_loc` and
+    `pr_sigma_t_scale`.
+  - `pr_lsigma_i_mu` and `pr_lsigma_i_sd` are now `pr_sigma_i_loc` and
+    `pr_sigma_i_scale`.
+  - `pr_lsigma_s_mu` and `pr_lsigma_s_sd` are now `pr_sigma_s_loc` and
+    `pr_sigma_s_scale`.
+
+- With `family = "loglogistic"`, the prior on $`\phi`$ is no longer
+  truncated to $`\phi > 1`$. The prior is now the same gamma
+  distribution for all families, in the Stan models, in
+  [`prior_sample()`](https://pinskylab.github.io/drmr/reference/prior_sample.md),
+  and in
+  [`prior_inits()`](https://pinskylab.github.io/drmr/reference/prior_inits.md).
+  The mean of the log-logistic distribution is finite only when
+  $`\phi > 1`$. So
+  [`fitted()`](https://rdrr.io/r/stats/fitted.values.html) and
+  [`predict()`](https://rdrr.io/r/stats/predict.html) with
+  `type = "expected"` now return `Inf` for draws with $`\phi \leq 1`$.
+
+- New `areas` argument of
+  [`make_data()`](https://pinskylab.github.io/drmr/reference/make_data.md)
+  (and so of
+  [`fit_drm()`](https://pinskylab.github.io/drmr/reference/fit_drm.md))
+  for the area of each site. The default is 1 for each site. A warning
+  tells you when the model uses the areas but you did not give them.
+
+- Movement now conserves abundance (density times area). Each moving age
+  group goes through $`\mathbf{A}^{-1} \mathbf{M}^\top \mathbf{A}`$,
+  where $`\mathbf{M} =
+  \zeta \mathbf{I} + (1 - \zeta) \mathbf{W}`$, $`\mathbf{W}`$ is
+  `adj_mat` with each row scaled to sum to 1, and $`\mathbf{A}`$ holds
+  the site areas. Row $`i`$ of `adj_mat` now gives where individuals at
+  site $`i`$ go. For an `adj_mat` that is not symmetric, this reverses
+  the direction of earlier versions. Individuals at a site with no
+  neighbors now stay there. Before, the share $`1 - \zeta`$ of them was
+  lost every year.
+
+- With `acc_dd = 1`, the regional SSB is now the area-weighted mean SSB
+  density of the sites. Before, it was the sum of the SSB densities.
+
+- Results for models with `movement = 1`, or with density dependence and
+  `acc_dd = 1`, differ from those of earlier versions, even with equal
+  areas. Refit these models. For fits from earlier versions,
+  [`predict()`](https://rdrr.io/r/stats/predict.html),
+  [`ages_edens()`](https://pinskylab.github.io/drmr/reference/age_dens.md),
+  and
+  [`get_adults()`](https://pinskylab.github.io/drmr/reference/get_adults.md)
+  still run, with an area of 1 for each site. But they apply the new
+  movement and regional SSB to the old draws, so their results do not
+  match the old fit.
+
+- Changes to the ICAR random effects (`sp_re`). Results of models with
+  `sp_re` change, so refit them.
+
+  - Each pair of neighbors now enters the prior once. Before, a
+    symmetric `adj_mat` listed each pair twice. So `sigma_s` was
+    $`\sqrt{2}`$ times the typical marginal standard deviation of the
+    spatial effect, and the prior pulled that SD toward values
+    $`\sqrt{2}`$ times smaller than its hyperparameters said.
+  - Graphs that are not connected now work, following Freni-Sterrantino
+    et al. (2018). Each connected group of sites gets its own
+    sum-to-zero constraint and scaling factor, and each site with no
+    neighbors gets an independent effect. Before, the scaling factor was
+    huge, so the spatial effect was close to zero.
+    [`gen_adj()`](https://pinskylab.github.io/drmr/reference/gen_adj.md)
+    now accepts patches with no neighbors, such as islands.
+  - The prior uses only which entries of `adj_mat` are positive, in
+    either direction. Before, the scaling factor of a DRM also used the
+    weights.
+  - The effects now work when every site has the same number of
+    neighbors, and when `adj_mat` has no row names. Before, they used
+    wrong pairs of neighbors when the row names of `adj_mat` were not 1
+    to n in order.
+  - The model parameter is now `w_s_raw`. `w_s` and `z_s` are
+    transformed parameters.
+
+- `fit_drm(init = "prior")` and `fit_sdm(init = "prior")` now work.
+  [`prior_sample()`](https://pinskylab.github.io/drmr/reference/prior_sample.md)
+  drew initial values for random effects that the model did not have,
+  used wrong names and dimensions, and failed for every DRM. The docs
+  now say that, with `rho_mu = 1`, a chain can fail to start if the draw
+  of `xi` is far in the tail of its prior.
+
+- Clearer errors for wrong toggles and priors:
+
+  - A misspelled toggle value, such as `rec_dd = "Ricker"`, or a value
+    of `TRUE` or `FALSE`, now gives an error. Before, a misspelled value
+    kept the default without any message.
+  - An unknown toggle or prior name now gives an error that names it.
+  - In an SDM, `ar_re`, `iid_re`, and `sp_re` must be 0 or 1.
+  - Random effects on survival (`"surv"`) need `est_surv = 1`.
+  - `adj_mat` must have finite, non-negative values when the model uses
+    it.
+
+- Removed `elpd()`. It could not run, because the package did not
+  compile its Stan models.
+
+- New
+  [`sim_drm()`](https://pinskylab.github.io/drmr/reference/sim_drm.md)
+  simulates data from a DRM for known parameter values, for
+  parameter-recovery and other simulation studies.
+
+- New
+  [`prior_pred_drm()`](https://pinskylab.github.io/drmr/reference/prior_pred_drm.md)
+  simulates data from the prior predictive distribution of a DRM, for
+  prior predictive checks. It returns the simulated densities as a
+  matrix that you can use with the `ppc_*()` functions of `bayesplot`,
+  and the parameter draws as a `draws_df` object. Use
+  [`effects_drm()`](https://pinskylab.github.io/drmr/reference/effects_drm.md)
+  on its output to plot how recruitment, survival, or the probability of
+  absence changes with a covariate under the priors. It works with
+  density-dependent recruitment. Then the parameter draws include
+  `kappa`, and also `log_init_scale` when `minit = 2`.
+
+- New vignette “Prior predictive checks” shows how to use
+  [`prior_pred_drm()`](https://pinskylab.github.io/drmr/reference/prior_pred_drm.md)
+  and
+  [`effects_drm()`](https://pinskylab.github.io/drmr/reference/effects_drm.md)
+  to check the priors before you fit a model.
+
+- `drmr` now requires R 4.3.0 or later.
+
+## drmr 1.1.2
+
+- Fixed bugs on data ordering and predictions.
+
+- Using hyperbolic tangent transform for the temporal autocorrelation
+  parameter.
+
+## drmr 1.1.1
+
+- Fixing some bugs in the parametrization of the loglogistic and
+  truncated-Normal logliks.
+
 ## drmr 1.1.0
 
 - Density dependence also support SSB for the whole region (as opposed

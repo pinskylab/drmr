@@ -13,11 +13,13 @@ update(object, ...)
 
 - object:
 
-  An object of class `sdm`.
+  The output of a
+  [fit_sdm](https://pinskylab.github.io/drmr/reference/fit_sdm.md) call.
 
 - ...:
 
-  Arguments to be updated in the new call.
+  Arguments to be updated in the new call (e.g., .data, formula_zero,
+  algo_args).
 
 ## Value
 

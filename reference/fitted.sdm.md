@@ -13,9 +13,8 @@ fitted(object, type = "predictive", cores = 1, ...)
 
 - object:
 
-  A `sdm` object containing the output from the
-  [fit_sdm](https://pinskylab.github.io/drmr/reference/fit_sdm.md)
-  function.
+  The output of a
+  [fit_sdm](https://pinskylab.github.io/drmr/reference/fit_sdm.md) call.
 
 - type:
 
@@ -26,17 +25,17 @@ fitted(object, type = "predictive", cores = 1, ...)
   - `"expected"`: theoretical mean of the posterior predictive
     distribution;
 
-  - `"latent"`: latent density (i.e., disconsidering the observation
+  - `"latent"`: latent density (i.e., disregarding the observation
     error);
 
 - cores:
 
-  number of threads used for the forecast. If four chains were used in
-  the `sdm`, then four (or less) threads are recommended.
+  number of threads used for the computations. If four chains were used
+  to fit the model, then four (or less) threads are recommended.
 
 - ...:
 
-  additional parameters to be passed to `$generated_quantities`
+  additional parameters to be passed to `$generate_quantities`
 
 ## Value
 

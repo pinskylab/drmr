@@ -18,18 +18,17 @@ log_lik(x, cores = 1)
 
 - x:
 
-  an object of class `adrm` or `sdm`. These objects are generated as the
-  output of the
+  An object of class `drmrmodels` (`adrm` or `sdm`). Typically, the
+  output of a
   [`fit_drm()`](https://pinskylab.github.io/drmr/reference/fit_drm.md)
-  and
+  or
   [`fit_sdm()`](https://pinskylab.github.io/drmr/reference/fit_sdm.md)
-  functions, respectively,
+  call.
 
 - cores:
 
-  number of threads used to calculate the log-likelihood function. If
-  four chains were used in the `fit_drm` (of `fit_sdm`), then four (or
-  less) threads are recommended.
+  number of threads used for the computations. If four chains were used
+  to fit the model, then four (or less) threads are recommended.
 
 ## Value
 

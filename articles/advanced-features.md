@@ -24,7 +24,7 @@ library(drmr)
 library(sf) ## "mapping"
 ```
 
-    Linking to GEOS 3.12.1, GDAL 3.8.4, PROJ 9.4.0; sf_use_s2() is TRUE
+    Linking to GEOS 3.14.1, GDAL 3.12.2, PROJ 9.7.1; sf_use_s2() is TRUE
 
 ``` r
 
@@ -32,7 +32,7 @@ library(ggplot2) ## graphs
 library(bayesplot) ## and more graphs
 ```
 
-    This is bayesplot version 1.16.0
+    This is bayesplot version 1.17.0
 
     - Online documentation and vignettes at mc-stan.org/bayesplot
 
@@ -73,87 +73,27 @@ dataset, which resembles the data analyzed in Fredston et al.
 ## loads the data
 data(sum_fl)
 
-## computing density
-sum_fl <- sum_fl |>
-  mutate(dens = 100 * y / area_km2,
-         .before = y)
-```
-
-A quick exploration of the data reveals the following:
-
-- Surface salinity (ssalin) and bottom salinity (bsalin) have missing
-  values (around 30% missing for each).
-
-- At least 25% of the density (`dens`) values are zero.
-
-Finally, we split the data, reserving the last five years for evaluating
-predictions:
-
-``` r
-
-## 5 years-ahead predictions
-first_year_forecast <- max(sum_fl$year) - 4
-
-first_id_forecast <-
-  first_year_forecast - min(sum_fl$year) + 1
-
-years_all <- order(unique(sum_fl$year))
-years_train <- years_all[years_all < first_id_forecast]
-years_test <- years_all[years_all >= first_id_forecast]
-
-## splitting data
+## splitting data for 5 years-ahead predictions
 dat_test <- sum_fl |>
-  filter(year >= first_year_forecast)
+  filter(!train_flag)
 
 dat_train <- sum_fl |>
-  filter(year < first_year_forecast)
+  filter(train_flag)
 ```
 
 When fitting models with explanatory variables, it’s good practice to
-standardize them by centering (subtracting the mean) and scaling
-(dividing by the standard deviation). This transformation to zero mean
-and unit variance offers two main benefits: it typically improves the
-efficiency of Monte Carlo Markov Chain (MCMC) sampling, and it makes
-comparing the magnitude of regression coefficients easier for assessing
-relative variable importance. For applications involving forecasting or
-prediction, it is crucial to calculate the mean and standard deviation
-for standardization using only the training dataset. These exact same
-values must then be applied to standardize the test dataset (or any
-future data), simulating the real-world scenario where information about
-future observations is unavailable during model fitting.
-
-In that spirit, we center and scale some of our potential explanatory
-variables as follows:
-
-``` r
-
-avgs <- c("stemp" = mean(dat_train$stemp),
-          "btemp" = mean(dat_train$btemp),
-          "depth" = mean(dat_train$depth),
-          "n_hauls" = mean(dat_train$n_hauls),
-          "lat" = mean(dat_train$lat),
-          "lon" = mean(dat_train$lon))
-
-min_year <- dat_train$year |>
-  min()
-
-## centering covariates
-dat_train <- dat_train |>
-  mutate(c_stemp = stemp - avgs["stemp"],
-         c_btemp = btemp - avgs["btemp"],
-         c_hauls = n_hauls - avgs["n_hauls"],
-         c_lat   = lat - avgs["lat"],
-         c_lon   = lon - avgs["lon"],
-         time  = year - min_year)
-
-dat_test <- dat_test |>
-  mutate(c_stemp = stemp - avgs["stemp"],
-         c_btemp = btemp - avgs["btemp"],
-         c_hauls = n_hauls - avgs["n_hauls"],
-         c_lat   = lat - avgs["lat"],
-         c_lon   = lon - avgs["lon"],
-         time  = year - min_year)
-```
+center (subtracting the mean). This transformation typically improves
+the efficiency of Monte Carlo Markov Chain (MCMC) sampling. For
+applications involving forecasting or prediction, it is crucial to
+calculate the mean and standard deviation for standardization using only
+the training dataset. These exact same values must then be applied to
+standardize the test dataset (or any future data), simulating the
+real-world scenario where information about future observations is
+unavailable during model fitting. For that reason, centered the
+environmental variables in the `sum_fl` dataset using the mean of the
+variables under the training period (when the `train_flag` column equals
+`TRUE`). In this dataset, the centered environmental variables start
+with `c_`.
 
 > For an extensive list of the variables present in this dataset run:
 > [`?sum_fl`](https://pinskylab.github.io/drmr/reference/sum_fl.md).
@@ -171,8 +111,8 @@ population dynamics.
 The mortality rates associated with the *Summer flounder* dataset are
 shipped with the package. The mortality rates are stored in a matrix
 having the number of columns corresponding to the number of timepoints
-in our dataset, and number of columns corresponding to the total number
-of age-groups observed for the species. To load that matrix in our `R`
+in our dataset, and number of rows corresponding to the total number of
+age-groups observed for the species. To load that matrix in our `R`
 session, we run:
 
 ``` r
@@ -180,6 +120,9 @@ session, we run:
 fmat <-
   system.file("fmat.rds", package = "drmr") |>
   readRDS()
+
+years_train <- unique(dat_train$time + 1)
+years_test  <- unique(dat_test$time + 1)
 
 ## splitting between train and test for model assessment
 f_train <- fmat[, years_train]
@@ -209,6 +152,11 @@ shp_sum_fl <- system.file("maps/sum_fl.shp", package = "drmr") |>
 ## constructing adjacency matrix
 adj_mat <- gen_adj(st_buffer(st_geometry(shp_sum_fl),
                              dist = 2500))
+
+## patch areas (km^2), named by patch
+patch_areas <- sum_fl |>
+  distinct(patch, area_km2)
+patch_areas <- setNames(patch_areas$area_km2, patch_areas$patch)
 ```
 
 > The `shp_sum_fl` has one row for each patch. It is important that this
@@ -231,11 +179,14 @@ below takes into account the following:
     external information provided by `f_train`.
 
 4.  Movement: We assume individuals from ages 3 to 10 may move between
-    patches from one year to another.
+    patches from one year to another. The patches differ in area, so we
+    give their areas (`areas = patch_areas`). The model then moves
+    abundance (density times area), not density, so movement does not
+    change the total abundance.
 
 5.  Initialization: We use the survival rates to initialize the
     population dynamics (see the initialization vignette by running
-    [`vignette("init", "drmr")`](https://pinskylab.github.io/drmr/articles/init.md).
+    [`vignette("init", "drmr")`](https://pinskylab.github.io/drmr/articles/init.md)).
 
 ``` r
 
@@ -259,9 +210,10 @@ drm_rec <-
           f_mort = f_train,
           n_ages = NROW(f_train),
           adj_mat = adj_mat, ## A matrix for movement routine
+          areas = patch_areas, ## patch areas for movement
           ages_movement = c(0, 0,
-                            rep(1, 12),
-                            0, 0), ## ages allowed to move
+                            rep(1, 8),
+                            rep(0, 6)), ## ages 3 to 10 move
           .toggles = list(ar_re = "rec",
                           movement = 1,
                           est_surv = 1,
@@ -290,6 +242,84 @@ drm_srv <-
          formula_surv = ~ 1 + c_btemp + I(c_btemp * c_btemp))
 ```
 
+To visually assess how well the models fit the data, we can do posterior
+predictive check through the function `ppc`. Below we also show the two
+different options we offer for the `transform` and `type` parameters for
+the `ppc` call. The first one takes two possible values:
+
+- `"none"` (default): displays the PPC on the original scale
+- `"log1p"` (default): displays the PPC on the $`log(x + 1)`$ scale.
+
+While the `type` argument distinguishes between a `"density"` or an
+empirical cumulative density function `"ecdf"`.
+
+``` r
+
+par(mfcol = c(2, 2))
+ppc(drm_rec, transform = "log1p")
+```
+
+    Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
+
+    Chain 1  Elapsed Time: 0.015 seconds (Generated Quantities)
+    Chain 1 finished in 0.0 seconds.
+    Chain 2  Elapsed Time: 0.015 seconds (Generated Quantities)
+    Chain 2 finished in 0.0 seconds.
+
+    Both chains finished successfully.
+    Mean chain execution time: 0.0 seconds.
+    Total execution time: 0.3 seconds.
+
+``` r
+
+ppc(drm_rec, type = "ecdf")
+```
+
+    Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
+
+    Chain 1  Elapsed Time: 0.015 seconds (Generated Quantities)
+    Chain 1 finished in 0.0 seconds.
+    Chain 2  Elapsed Time: 0.015 seconds (Generated Quantities)
+    Chain 2 finished in 0.0 seconds.
+
+    Both chains finished successfully.
+    Mean chain execution time: 0.0 seconds.
+    Total execution time: 0.3 seconds.
+
+``` r
+
+ppc(drm_srv, transform = "log1p")
+```
+
+    Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
+
+    Chain 1  Elapsed Time: 0.015 seconds (Generated Quantities)
+    Chain 1 finished in 0.0 seconds.
+    Chain 2  Elapsed Time: 0.016 seconds (Generated Quantities)
+    Chain 2 finished in 0.0 seconds.
+
+    Both chains finished successfully.
+    Mean chain execution time: 0.0 seconds.
+    Total execution time: 0.3 seconds.
+
+``` r
+
+ppc(drm_srv, type = "ecdf")
+```
+
+    Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
+
+    Chain 1  Elapsed Time: 0.015 seconds (Generated Quantities)
+    Chain 1 finished in 0.0 seconds.
+    Chain 2  Elapsed Time: 0.016 seconds (Generated Quantities)
+    Chain 2 finished in 0.0 seconds.
+
+    Both chains finished successfully.
+    Mean chain execution time: 0.0 seconds.
+    Total execution time: 0.2 seconds.
+
+![](advanced-features_files/figure-html/ppc2-1.png)
+
 ## Model Toggles
 
 The `fit_drm` function is designed to be flexible, allowing different
@@ -306,7 +336,9 @@ available:
   = \dots \xi \log(\mu)`$.
 - **`movement`**: If activated (`1`), includes the probability of
   individuals remaining in the same patch ($`\zeta`$) and activates the
-  movement matrix routines.
+  movement matrix routines. Movement does not change the total
+  abundance. Use the `areas` argument to give the area of each patch;
+  the default is 1 for each patch.
 - **`ar_re`**: Determines the process for the AR(1) temporal
   correlation. If not `"none"`, it enables AR(1) parameters such as
   temporal correlation ($`\alpha`$), AR(1) conditional standard
@@ -325,11 +357,11 @@ survival (`"surv"`), or for the response variable itself (“`dens`”).
 ## Environment and demographic processes
 
 We can easily visualize the relationship between the environmental
-variables and specific demographic processes using the `marg` function.
-The output of that function can be plotted by simply calling the `plot`
-function. Below, we plot both the relationship between recruitment and
-sea surface temperature for the first model we fit, and between survival
-and sea bottom temperature for the second model fitted.
+variables and specific demographic processes using the `effects_drm`
+function. The output of that function can be plotted by simply calling
+the `plot` function. Below, we plot both the relationship between
+recruitment and sea surface temperature for the first model we fit, and
+between survival and sea bottom temperature for the second model fitted.
 
 ``` r
 
@@ -378,7 +410,7 @@ multiple_cis <-
              mutate(prob_mass = pr)
          }, .dt = _) |>
   bind_rows() |>
-  mutate(c_btemp = c_btemp + avgs["btemp"])
+  mutate(c_btemp = c_btemp + mean(dat_train$btemp))
 
 ggplot(data = multiple_cis,
        aes(x = c_btemp,
@@ -416,10 +448,10 @@ ggplot(data = multiple_cis,
 
 ![](advanced-features_files/figure-html/custom_envdem-1.png)
 
-From the graph, on may infer that the temperature maximizes the survival
-rates is around 15 degrees Celsius.
+From the graph, one may infer that the temperature maximizes the
+survival rates is around 15 degrees Celsius.
 
-## Comparing out-of-sample predictions
+## Comparing predictions
 
 The fitted values (or in-sample predictions) are obtained from the draws
 of the posterior predictive distribution. In general, we will be
@@ -437,9 +469,9 @@ fitted_rec <- fitted(drm_rec) |>
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.02 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.015 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.02 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.015 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
@@ -456,21 +488,21 @@ fitted_srv <- fitted(drm_srv) |>
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.02 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.016 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.02 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.015 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
     Mean chain execution time: 0.0 seconds.
-    Total execution time: 0.2 seconds.
+    Total execution time: 0.3 seconds.
 
 The out-of-sample predictions are obtained just as easily:
 
 ``` r
 
 predicted_rec <- predict(drm_rec,
-                         new_data = dat_test,
+                         newdata = dat_test,
                          past_data = filter(dat_train,
                                             year == max(year)),
                          seed = 2026,
@@ -482,19 +514,19 @@ predicted_rec <- predict(drm_rec,
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.016 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.011 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.016 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.011 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
     Mean chain execution time: 0.0 seconds.
-    Total execution time: 0.2 seconds.
+    Total execution time: 0.3 seconds.
 
 ``` r
 
 predicted_srv <- predict(drm_srv,
-                         new_data = dat_test,
+                         newdata = dat_test,
                          past_data = filter(dat_train,
                                             year == max(year)),
                          seed = 2026,
@@ -506,14 +538,14 @@ predicted_srv <- predict(drm_srv,
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.016 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.011 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.016 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.011 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
     Mean chain execution time: 0.0 seconds.
-    Total execution time: 0.2 seconds.
+    Total execution time: 0.3 seconds.
 
 We can now combine the in- and out-of-sample predictions to visualize
 the results. Moreover, we will join the predictions outputs to the
@@ -546,7 +578,7 @@ We can objectively compare the predictions as well.
 
 combined_sfl <-
   combined_sfl |>
-  mutate(type = ifelse(year >= first_year_forecast,
+  mutate(type = ifelse(train_flag,
                        "out-of-sample",
                        "in-sample"))
 
@@ -567,10 +599,10 @@ combined_sfl |>
 
 | type          | model |      rmse |
 |:--------------|:------|----------:|
-| in-sample     | rec   | 0.1361440 |
-| in-sample     | srv   | 0.1449350 |
-| out-of-sample | rec   | 0.3026013 |
-| out-of-sample | srv   | 0.2862900 |
+| in-sample     | rec   | 0.3035653 |
+| in-sample     | srv   | 0.2870397 |
+| out-of-sample | rec   | 0.1300357 |
+| out-of-sample | srv   | 0.1464128 |
 
 As expected, in-sample predictions have lower root mean square error
 (RMSE) of prediction when compared to their out-of-sample counterpart.
@@ -603,19 +635,19 @@ fitted_rl <- fitted(drm_rec, type = "latent") |>
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.016 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.012 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.016 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.012 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
     Mean chain execution time: 0.0 seconds.
-    Total execution time: 0.2 seconds.
+    Total execution time: 0.3 seconds.
 
 ``` r
 
 predicted_rl <- predict(drm_rec,
-                        new_data = dat_test,
+                        newdata = dat_test,
                         past_data = filter(dat_train,
                                            year == max(year)),
                         seed = 2026,
@@ -626,14 +658,14 @@ predicted_rl <- predict(drm_rec,
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.016 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.01 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.015 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.01 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
     Mean chain execution time: 0.0 seconds.
-    Total execution time: 0.2 seconds.
+    Total execution time: 0.3 seconds.
 
 ``` r
 
@@ -674,14 +706,14 @@ lambdas <- ages_edens(drm_rec) |>
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.317 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.236 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.318 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.246 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
     Mean chain execution time: 0.0 seconds.
-    Total execution time: 0.8 seconds.
+    Total execution time: 0.7 seconds.
 
 Now, let’s visualize the age-specific densities for all patches at a
 given year:

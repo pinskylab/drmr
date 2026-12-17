@@ -25,7 +25,7 @@ library(drmr)
 library(sf) ## "mapping"
 ```
 
-    Linking to GEOS 3.12.1, GDAL 3.8.4, PROJ 9.4.0; sf_use_s2() is TRUE
+    Linking to GEOS 3.14.1, GDAL 3.12.2, PROJ 9.7.1; sf_use_s2() is TRUE
 
 ``` r
 
@@ -33,7 +33,7 @@ library(ggplot2) ## graphs
 library(bayesplot) ## and more graphs
 ```
 
-    This is bayesplot version 1.16.0
+    This is bayesplot version 1.17.0
 
     - Online documentation and vignettes at mc-stan.org/bayesplot
 
@@ -68,30 +68,6 @@ library(dplyr)
 ## loads the data
 data(sum_fl)
 
-## computing density
-sum_fl <- sum_fl |>
-  mutate(dens = 100 * y / area_km2,
-         .before = y)
-
-avgs <- c("stemp" = mean(sum_fl$stemp),
-          "btemp" = mean(sum_fl$btemp),
-          "depth" = mean(sum_fl$depth),
-          "n_hauls" = mean(sum_fl$n_hauls),
-          "lat" = mean(sum_fl$lat),
-          "lon" = mean(sum_fl$lon))
-
-min_year <- sum_fl$year |>
-  min()
-
-## centering covariates
-sum_fl <- sum_fl |>
-  mutate(c_stemp = stemp - avgs["stemp"],
-         c_btemp = btemp - avgs["btemp"],
-         c_hauls = n_hauls - avgs["n_hauls"],
-         c_lat   = lat - avgs["lat"],
-         c_lon   = lon - avgs["lon"],
-         time  = year - min_year)
-
 ## mortality rates
 fmat <-
   system.file("fmat.rds", package = "drmr") |>
@@ -114,6 +90,11 @@ shp_sum_fl <- system.file("maps/sum_fl.shp", package = "drmr") |>
 ## constructing adjacency matrix
 adj_mat <- gen_adj(st_buffer(st_geometry(shp_sum_fl),
                              dist = 2500))
+
+## patch areas (km^2), named by patch
+patch_areas <- sum_fl |>
+  distinct(patch, area_km2)
+patch_areas <- setNames(patch_areas$area_km2, patch_areas$patch)
 ```
 
 > For an extensive list of the variables present in this dataset run:
@@ -148,19 +129,16 @@ drm_nuts <-
           f_mort = fmat[, -1],
           n_ages = NROW(fmat),
           adj_mat = adj_mat, ## A matrix for movement routine
+          areas = patch_areas, ## patch areas for movement
           ages_movement = c(0, 0,
-                            rep(1, 12),
-                            0, 0), ## ages allowed to move
-          .toggles = list(ar_re = "rec",
-                          movement = 1,
+                            rep(1, 8),
+                            rep(0, 6)), ## ages 3 to 10 move
+          .toggles = list(movement = 1,
                           est_surv = 1,
                           est_init = 0,
                           minit = 1),
           algo_args = nuts_args)
 ```
-
-    Warning: 2 of 1000 (0.0%) transitions ended with a divergence.
-    See https://mc-stan.org/misc/warnings for details.
 
 Next, we obtain samples from the *variational* posterior using Stan’s
 Automatic Differentiation Variational Inference (ADVI) algorithm (for
@@ -173,7 +151,7 @@ link](https://mc-stan.org/docs/cmdstan-guide/variational_config.html)).
 
 advi_args <- list(show_messages = FALSE,
                   show_exceptions = FALSE,
-                  iter = 10^5, ## maximum number of iterations (optimization)
+                  iter = 10^4, ## maximum number of iterations (optimization)
                   draws = 4000) ## number of samples from the posterior
 
 drm_advi <-
@@ -218,43 +196,23 @@ drm_lapl <-
     Rejecting initial value:
       Log probability evaluates to log(0), i.e. negative infinity.
       Stan can't start sampling from this initial value.
-    Rejecting initial value:
-      Log probability evaluates to log(0), i.e. negative infinity.
-      Stan can't start sampling from this initial value.
-    Rejecting initial value:
-      Log probability evaluates to log(0), i.e. negative infinity.
-      Stan can't start sampling from this initial value.
-    Initial log joint probability = -57554.4
+    Initial log joint probability = -9650.89
         Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes
-    Exception: Exception: gamma_lpdf: Inverse scale parameter[1] is inf, but must be positive finite! (in '/tmp/RtmpOmMiLa/pkg-lib1a4170683f5f/drmr/bin/stan/utils/lpdfs.stanfunctions', line 97, column 4, included from
-    '/tmp/RtmptcMIhf/model-274c2a88beed.stan', line 2, column 0) (in '/tmp/RtmptcMIhf/model-274c2a88beed.stan', line 363, column 2 to line 366, column 67)
-    Exception: Exception: gamma_lpdf: Inverse scale parameter[1] is inf, but must be positive finite! (in '/tmp/RtmpOmMiLa/pkg-lib1a4170683f5f/drmr/bin/stan/utils/lpdfs.stanfunctions', line 97, column 4, included from
-    '/tmp/RtmptcMIhf/model-274c2a88beed.stan', line 2, column 0) (in '/tmp/RtmptcMIhf/model-274c2a88beed.stan', line 363, column 2 to line 366, column 67)
+    Exception: Exception: gamma_lpdf: Inverse scale parameter[1] is inf, but must be positive finite! (in '/tmp/RtmpILo0BJ/pkg-lib18b316b7d2ac/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+    '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 2, column 0) (in '/tmp/RtmpCfObuG/model-25c06ee196e5.stan', line 430, column 2 to line 433, column 34)
     Error evaluating model log probability: Non-finite gradient.
-    Error evaluating model log probability: Non-finite gradient.
-    Error evaluating model log probability: Non-finite gradient.
-          99       46.6639     0.0479171       43.2853           1           1      130
+          99       84.2605     0.0200764       12.8812           1           1      125
         Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes
-         199       61.6008     0.0301142       7.29015           1           1      255
+         199        86.387    0.00368313        10.153      0.4242           1      248
         Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes
-         299        63.065     0.0212004       14.0507           1           1      376
+         299       86.9462     0.0155874       15.3291      0.3651           1      364
         Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes
-         399       64.2728      0.022789       18.6164           1           1      504
+         399       87.0107    0.00371835       5.18505           1           1      488
         Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes
-         499       64.4237    0.00170634       3.21613           1           1      623
-        Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes
-         599       64.4604     0.0135798        2.8787      0.3004           1      743
-        Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes
-         699       64.4731    7.2782e-05       1.23404        0.24        0.24      867
-        Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes
-         799       64.4764   0.000123441      0.187555           1           1      988
-        Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes
-         899       64.4771   3.91112e-05      0.118811           1           1     1103
-        Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes
-         912       64.4771   2.00926e-05      0.040848           1           1     1119
+         467       87.0197   3.76498e-05      0.058205      0.2814      0.2814      571
     Optimization terminated normally:
       Convergence detected: relative gradient magnitude is below tolerance
-    Finished in  0.9 seconds.
+    Finished in  0.3 seconds.
 
 The code below computes the parameter estimates for each of the methods,
 and then makes a graph to compare them.
@@ -263,7 +221,7 @@ and then makes a graph to compare them.
 
 bind_rows(
     mutate(summary(drm_nuts)$estimates, algo = "nuts"),
-    ## mutate(summary(drm_advi)$estimates, algo = "advi"),
+    mutate(summary(drm_advi)$estimates, algo = "advi"),
     mutate(summary(drm_path)$estimates, algo = "path"),
     mutate(summary(drm_lapl)$estimates, algo = "lapl")
 ) |>
@@ -291,10 +249,9 @@ effects_drm(drm_nuts, "rec", "c_stemp") |>
 effects_drm(drm_path, "rec", "c_stemp") |>
   plot() +
   labs(title = "path")
-## effects_drm(drm_advi, "rec", "c_stemp") |>
-##   plot() +
-##   labs(title = "advi")
-
+effects_drm(drm_advi, "rec", "c_stemp") |>
+  plot() +
+  labs(title = "advi")
 effects_drm(drm_lapl, "rec", "c_stemp") |>
   plot() +
   labs(title = "lapl")
@@ -305,5 +262,7 @@ effects_drm(drm_lapl, "rec", "c_stemp") |>
 ![](algos_files/figure-html/envrec-2.png)
 
 ![](algos_files/figure-html/envrec-3.png)
+
+![](algos_files/figure-html/envrec-4.png)
 
 ## References
