@@ -8,7 +8,9 @@ articles:
   - get-started
   - algos
   - init
+  - model-parameters
   - parametrization
+  - prior-pred-check
   - advanced-features
 
 navbar:
@@ -23,8 +25,12 @@ navbar:
         href: articles/algos.html
       - text: Initializing densities
         href: articles/init.html
-      - text: Model parameters
+      - text: Model parameters and priors
+        href: articles/model-parameters.html
+      - text: Parametrization of the density functions
         href: articles/parametrization.html
+      - text: Prior predictive checks
+        href: articles/prior-pred-check.html
       - text: Advanced features
         href: articles/advanced-features.html
     - text: Functions

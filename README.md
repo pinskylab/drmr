@@ -46,7 +46,8 @@ Then install `drmr` using:
 ``` r
 install.packages("drmr",
                  repos = c(pinskylab = "https://pinskylab.r-universe.dev",
-                           CRAN = "https://cloud.r-project.org"))
+                           CRAN = "https://cloud.r-project.org"),
+                 type = "source") ## recommended.
 ```
 
 ### Vignettes
