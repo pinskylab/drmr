@@ -198,8 +198,8 @@ drm_lapl <-
       Stan can't start sampling from this initial value.
     Initial log joint probability = -9650.89
         Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes
-    Exception: Exception: gamma_lpdf: Inverse scale parameter[1] is inf, but must be positive finite! (in '/tmp/RtmpE6Qzd0/pkg-lib18c142947ac5/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
-    '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 2, column 0) (in '/tmp/RtmpHFCoSO/model-27a01e601a8d.stan', line 430, column 2 to line 433, column 34)
+    Exception: Exception: gamma_lpdf: Inverse scale parameter[1] is inf, but must be positive finite! (in '/tmp/RtmpAFzocb/pkg-lib19843315def7/drmr/bin/stan/utils/lpdfs.stanfunctions', line 95, column 4, included from
+    '/tmp/Rtmp2zLqEn/model-250d4c5eadd6.stan', line 2, column 0) (in '/tmp/Rtmp2zLqEn/model-250d4c5eadd6.stan', line 430, column 2 to line 433, column 34)
     Error evaluating model log probability: Non-finite gradient.
           99       84.2605     0.0200764       12.8812           1           1      125
         Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes
@@ -212,7 +212,7 @@ drm_lapl <-
          467       87.0197   3.76498e-05      0.058205      0.2814      0.2814      571
     Optimization terminated normally:
       Convergence detected: relative gradient magnitude is below tolerance
-    Finished in  0.3 seconds.
+    Finished in  0.4 seconds.
 
 The code below computes the parameter estimates for each of the methods,
 and then makes a graph to compare them.

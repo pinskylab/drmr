@@ -261,9 +261,9 @@ ppc(drm_rec, transform = "log1p")
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.014 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.016 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.014 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.017 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
@@ -277,9 +277,9 @@ ppc(drm_rec, type = "ecdf")
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.017 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.016 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.014 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.017 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
@@ -293,9 +293,9 @@ ppc(drm_srv, transform = "log1p")
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.014 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.017 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.014 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.017 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
@@ -309,9 +309,9 @@ ppc(drm_srv, type = "ecdf")
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.014 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.02 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.014 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.017 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
@@ -469,9 +469,9 @@ fitted_rec <- fitted(drm_rec) |>
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.014 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.017 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.014 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.017 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
@@ -488,14 +488,14 @@ fitted_srv <- fitted(drm_srv) |>
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.014 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.017 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.014 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.017 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
     Mean chain execution time: 0.0 seconds.
-    Total execution time: 0.3 seconds.
+    Total execution time: 0.2 seconds.
 
 The out-of-sample predictions are obtained just as easily:
 
@@ -514,9 +514,9 @@ predicted_rec <- predict(drm_rec,
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.012 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.013 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.011 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.013 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
@@ -538,9 +538,9 @@ predicted_srv <- predict(drm_srv,
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.012 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.013 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.012 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.013 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
@@ -601,8 +601,8 @@ combined_sfl |>
 |:--------------|:------|----------:|
 | in-sample     | rec   | 0.3035653 |
 | in-sample     | srv   | 0.2870397 |
-| out-of-sample | rec   | 0.1307438 |
-| out-of-sample | srv   | 0.1461838 |
+| out-of-sample | rec   | 0.1293015 |
+| out-of-sample | srv   | 0.1467077 |
 
 As expected, in-sample predictions have lower root mean square error
 (RMSE) of prediction when compared to their out-of-sample counterpart.
@@ -635,9 +635,9 @@ fitted_rl <- fitted(drm_rec, type = "latent") |>
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.01 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.013 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.011 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.013 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
@@ -658,9 +658,9 @@ predicted_rl <- predict(drm_rec,
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.011 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.012 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.011 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.012 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.
@@ -706,9 +706,9 @@ lambdas <- ages_edens(drm_rec) |>
 
     Running standalone generated quantities after 2 MCMC chains, 1 chain at a time ...
 
-    Chain 1  Elapsed Time: 0.216 seconds (Generated Quantities)
+    Chain 1  Elapsed Time: 0.264 seconds (Generated Quantities)
     Chain 1 finished in 0.0 seconds.
-    Chain 2  Elapsed Time: 0.217 seconds (Generated Quantities)
+    Chain 2  Elapsed Time: 0.264 seconds (Generated Quantities)
     Chain 2 finished in 0.0 seconds.
 
     Both chains finished successfully.

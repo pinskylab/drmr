@@ -10,15 +10,15 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/pinskylab/drmr/blob/main/DESCRIPTION)
+[`inst/CITATION`](https://github.com/pinskylab/drmr/blob/main/inst/CITATION)
 
-da Cunha Godoy L, Pinsky M (2026). *drmr: An R package with pre-compiled
-cmdstan code for dynamic range models*. R package version 1.1.3,
-<https://pinskylab.github.io/drmr/>.
+da Cunha Godoy, L., Fredston, A., Bandara, R. M. W. J., Morales, M., &
+Pinsky, M. L. (2026). drmr: A Bayesian approach to Dynamic Range Models
+in R. R package version 1.1.3. https://pinskylab.github.io/drmr/
 
     @Manual{,
-      title = {drmr: An R package with pre-compiled cmdstan code for dynamic range models},
-      author = {Lucas {da Cunha Godoy} and Malin Pinsky},
+      title = {drmr: A Bayesian approach to Dynamic Range Models in R},
+      author = {Lucas {da Cunha Godoy} and Alexa Fredston and R. M. W. J. Bandara and Mark Morales and Malin L. Pinsky},
       year = {2026},
       note = {R package version 1.1.3},
       url = {https://pinskylab.github.io/drmr/},
