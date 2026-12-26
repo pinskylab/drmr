@@ -10,7 +10,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/pinskylab/drmr/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/pinskylab/drmr/blob/v1.1.3/inst/CITATION)
 
 da Cunha Godoy, L., Fredston, A., Bandara, R. M. W. J., Morales, M., &
 Pinsky, M. L. (2026). drmr: A Bayesian approach to Dynamic Range Models
